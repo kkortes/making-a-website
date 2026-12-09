@@ -26,7 +26,7 @@
 
     // The step as it mounts: its own files (or their code-mode drafts), each stylesheet inlined and scoped;
     // a step links them from its own root (/style.css), and a code-mode <link> to a file the step doesn't have inlines nothing.
-    // A <link> to the site's own stylesheet (/stylecheat.css, in the step's `site`) stays as it is.
+    // A <link> to the site's own stylesheet (Stylecheat's, in the step's `site`) stays as it is.
     // One of the step's components, as <component src="/components/Layout.html"> or a tag named after it (<Layout>),
     // mounts inline with its children in the component's <slot>, as Vibe's compiler inlines it, so it renders its code-mode draft too;
     // a component can hold another (PageContent.html nested in Layout.html), so inlining runs until none is left.

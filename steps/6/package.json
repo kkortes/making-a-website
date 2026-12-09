@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@ape-egg/stylechea-t": "^1.0.2",
     "@ape-egg/vibe": "^4.3.24"
   },
   "vibe-compiler": {

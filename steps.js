@@ -17,16 +17,12 @@ const listed = async dir => {
 const spa = files => !!JSON.parse(files['package.json'] ?? '{}')['vibe-compiler']?.spa
 const home = files => spa(files) ? 'pages/index.html' : 'index.html'
 
-// A step links its stylesheets from its own root (/style.css); one its folder doesn't have is the site's (/stylecheat.css), and one of its files too
-const linked = async files => {
-  const paths = [...files[home(files)].matchAll(/<link rel="stylesheet" href="\/([^"]+)">/g)].map(match => match[1]).filter(path => !(path in files))
-  return Object.fromEntries(await Promise.all(paths.map(async path => [path, await Bun.file(`${import.meta.dirname}/${path}`).text()])))
-}
+// A step links its stylesheets from its own root (/style.css); one its folder doesn't have is the site's (Stylecheat's, from /node_modules)
+const linked = files => [...files[home(files)].matchAll(/<link rel="stylesheet" href="\/([^"]+)">/g)].map(match => match[1]).filter(path => !(path in files))
 
 const snapshot = async name => {
   const files = await listed(`${root}/${name}`)
-  const site = await linked(files)
-  return { name, files: { ...files, ...site }, site: Object.keys(site) }
+  return { name, files, site: linked(files) }
 }
 
 // Stylesheets come last; before them the step's page leads its root files, the rest follow by path, and nested files come after
